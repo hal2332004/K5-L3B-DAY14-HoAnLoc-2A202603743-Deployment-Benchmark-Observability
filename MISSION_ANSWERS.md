@@ -135,8 +135,8 @@ POST /ask ({"question": "Explain microservices"}) → HTTP/1.1 200 OK (Server: n
 
 ### Exercise 3.1 / 3.2: Deploy Agent Part 6 (`06-lab-complete/`) lên Cloud
 
-- **Nền tảng chính:** *(Điền Railway hoặc Render sau khi deploy)*
-- **Public URL:** *(Điền URL sau khi deploy)*
+- **Nền tảng chính:** Render (Web Service Docker + Render Key Value / Redis, region Singapore)
+- **Public URL:** https://k5-l3b-day14-hoanloc-2a202603743.onrender.com
 - **Screenshots:** `screenshots/dashboard.png`, `screenshots/running.png`, `screenshots/test.png` (chi tiết xem [DEPLOYMENT.md](DEPLOYMENT.md))
 
 ### So sánh `railway.toml` vs `render.yaml` (Exercise 3.2)
@@ -314,3 +314,6 @@ Chạy đầy đủ trong `06-lab-complete/` trên môi trường Linux POSIX (W
 | Part 4 | Giải thích cơ chế API Key, JWT, Sliding Window Rate Limit & Cost Guard | Tóm tắt kiến trúc 3 lớp bảo vệ và kịch bản test `401 / 200 / 429` | Chạy thật cả `develop` và `production`, tự bắn loop 11 requests thấy `200 → 429` với header `Retry-After` |
 | Part 5 | Giải thích `/health` vs `/ready`, `SIGTERM`, Stateless Redis & lệnh scale 3 instance | Tóm tắt khái niệm và lệnh `-p k5-day14-scaling --scale agent=3` | Tự chạy stack 3 agent + Redis + Nginx, chạy `test_stateless.py` thấy đủ 3 instance và bảo toàn 10/10 messages |
 | Part 6 | Gợi ý cài đặt 12 tiêu chí production trong `06-lab-complete/` (config, auth, Redis rate limit, cost guard, JSON log, multi-stage Dockerfile, compose, railway/render config) | Hoàn thiện mã nguồn các module `app/*.py` và cấu hình container/deploy | Tự rà soát từng file và chạy kiểm chứng đầy đủ `check_production_ready.py` trên WSL2 Ubuntu + Docker đạt **PASS 12/12 (43/43 checks)** |
+| Part 3 (CP6) | Hướng dẫn deploy Render (Web Service Docker + Key Value Redis), viết `DEPLOYMENT.md`, so sánh `railway.toml` vs `render.yaml` và tóm tắt Cloud Run | URL public trên Render + bảng so sánh + mô tả 4 bước pipeline `cloudbuild.yaml` | Tự tạo Redis + Web Service trên Render, chạy 4 lệnh curl tự kiểm đạt `200 / 200 / 401 / 200` |
+| Part 7 (CP7) | Thêm metric `agent_question_length_chars`, bổ sung 2 entry `KNOWLEDGE_BASE` và viết `.github/workflows/eval.yml` | Chạy đủ 7 bài load test + 3 bài eval và tổng hợp bảng số liệu mục 1–3 trong `BENCHMARK_REPORT.md` | Đối chiếu từng con số với 10 file JSON thật trong `reports/`, `eval_v2_fixed.json` đạt **23/23 (100%), 0 regression** |
+| Part 7 (CP8) | Debug lỗi thiếu `PYTHONUSERBASE` trong `production/Dockerfile`, thêm `--no-deps` cho Locust headless và tổng hợp Mục 4–5 `BENCHMARK_REPORT.md` | Sửa `production/Dockerfile`, trích xuất trace chậm `45a9a1d7acba87a499704c48d6e5383e`, đối chiếu `scale_1/3_stats.csv` và kiểm tra 7 ảnh | Tự chạy stack `k5-day14-observability`, chạy `promtool test rules` (`SUCCESS`), kích hoạt 2 alert `FIRING` và chụp đủ 7 ảnh nộp bài |
